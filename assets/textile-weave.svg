@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <defs>
+    <pattern id="warp" width="48" height="48" patternUnits="userSpaceOnUse">
+      <rect width="48" height="48" fill="#432f29"/>
+      <path d="M4 0V48M10 0V48M38 0V48M44 0V48" stroke="#f5a900" stroke-width="3" opacity=".85"/>
+      <path d="M0 8H48M0 14H48M0 34H48M0 40H48" stroke="#eeeade" stroke-width="2" opacity=".65"/>
+      <path d="M24 3 43 24 24 45 5 24Z" fill="#a33d25" stroke="#f5a900" stroke-width="3"/>
+      <path d="M24 11 35 24 24 37 13 24Z" fill="#28613e" stroke="#eeeade" stroke-width="2"/>
+      <path d="M24 18 30 24 24 30 18 24Z" fill="#10b9ad"/>
+    </pattern>
+    <pattern id="band" width="160" height="80" patternUnits="userSpaceOnUse">
+      <rect width="160" height="80" fill="#28613e"/>
+      <path d="M0 0H160V10H0ZM0 70H160V80H0Z" fill="#f5a900"/>
+      <path d="M0 20H160M0 60H160" stroke="#eeeade" stroke-width="4"/>
+      <path d="M0 40 20 20 40 40 60 20 80 40 100 20 120 40 140 20 160 40 140 60 120 40 100 60 80 40 60 60 40 40 20 60Z" fill="#a33d25" stroke="#f5a900" stroke-width="4"/>
+      <path d="M20 40 40 25 60 40 40 55ZM100 40 120 25 140 40 120 55Z" fill="#10b9ad" stroke="#eeeade" stroke-width="3"/>
+    </pattern>
+    <pattern id="steps" width="96" height="96" patternUnits="userSpaceOnUse">
+      <rect width="96" height="96" fill="#a33d25"/>
+      <path d="M0 0H32V16H48V32H64V48H80V64H96V80H80V64H64V48H48V32H32V16H0Z" fill="#f5a900"/>
+      <path d="M0 80H16V64H32V48H48V32H64V16H80V0H96V16H80V32H64V48H48V64H32V80H16V96H0Z" fill="#28613e"/>
+      <path d="M48 36 60 48 48 60 36 48Z" fill="#eeeade"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="480" fill="url(#warp)"/>
+  <rect x="0" y="0" width="480" height="78" fill="url(#band)"/>
+  <rect x="0" y="402" width="480" height="78" fill="url(#band)"/>
+  <rect x="0" y="78" width="72" height="324" fill="url(#steps)"/>
+  <rect x="408" y="78" width="72" height="324" fill="url(#steps)"/>
+  <g fill="none" stroke="#eeeade" stroke-width="5" opacity=".9">
+    <path d="M72 90H408M72 390H408"/>
+    <path d="M88 104 104 120 88 136 72 120ZM392 104 408 120 392 136 376 120Z"/>
+    <path d="M88 344 104 360 88 376 72 360ZM392 344 408 360 392 376 376 360Z"/>
+  </g>
+</svg>

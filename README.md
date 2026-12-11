@@ -9,6 +9,7 @@ A no-build HTML/CSS/JavaScript website. It runs locally by opening `index.html` 
 - `script.js` — product rendering, marquee, scroll reveals, mobile navigation
 - `config.js` — artist contact details, social URLs, products, Square links, and image paths
 - `assets/artwork/` — temporary SVG artwork placeholders
+- `assets/textile-weave.svg` — original geometric textile-inspired repeat pattern used in the animated story and studio feature
 - `assets/brand/logo-options-reference.webp` — supplied logo-options image for reference; it is not used as the site logo because it contains six options in one image
 
 ## First setup
@@ -75,10 +76,12 @@ The flowing textile-like background, looping artwork strip, hero entrance, and s
 - Add Square payment links and test a low-value test transaction or Square's test workflow where available.
 - Add the MailerLite form and verify consent/unsubscribe behavior.
 - Check image rights, product availability, prices, shipping/pickup details, and privacy policy before taking orders.
-# kenneth-zakee
-# kenneth-zakee
-# kenneth-zakee
-# kenneth-zakee
-# kenneth-zakee
-# kenneth-zakee
-# kenneth-zakee
+
+
+## Textile motion section
+
+The homepage includes a POLA-inspired, scroll-linked textile scene. The updated textile treatment uses an original geometric repeat pattern with layered bands, diamonds, and stepped motifs inspired by West African strip-woven textile geometry. Woven ribbons and artwork fragments shift at different rates as the visitor scrolls. It uses CSS transforms and a small requestAnimationFrame scroll handler; it does not hijack scrolling. Visitors who enable reduced motion receive a static composition. Replace the SVG placeholders in `assets/artwork/` with Kenneth's real artwork photos to make this section feel much more personal.
+
+## Artist biography and studio
+
+The About section now includes the supplied artist biography and artist statement. The Studio section lists Kenneth Zakee Studio at ArtsXChange, 2148 Newnan Street, Suite 112, East Point, GA 30344, with a Google Maps directions link. Confirm the address and studio visiting arrangements with the artist before publishing. The biography omits the ambiguous age/tenure phrase from the supplied source; confirm the intended wording if you want it included.
