@@ -59,34 +59,33 @@
     revealEls.forEach(el => observer.observe(el));
   } else revealEls.forEach(el => el.classList.add('is-visible'));
 
-  // Scroll-linked textile scene. Native scrolling stays in control; motion is only decorative.
-  const textileScene = $('#textile-story');
-  if (textileScene && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let ticking = false;
-    const updateTextileScene = () => {
-      const rect = textileScene.getBoundingClientRect();
-      const travel = textileScene.offsetHeight - window.innerHeight;
-      const progress = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 0;
-      textileScene.style.setProperty('--story-progress', progress.toFixed(4));
-      ticking = false;
-    };
-    const requestTextileUpdate = () => {
-      if (!ticking) { window.requestAnimationFrame(updateTextileScene); ticking = true; }
-    };
-    window.addEventListener('scroll', requestTextileUpdate, { passive: true });
-    window.addEventListener('resize', requestTextileUpdate);
-    updateTextileScene();
-  }
-
   // Mobile navigation.
   const menuButton = $('.menu-toggle');
   const nav = $('.main-nav');
+  const closeMenu = () => {
+    nav.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
+  };
+
   menuButton.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    nav.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false');
-  }));
+
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 800) closeMenu();
+  });
 })();

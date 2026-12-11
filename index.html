@@ -14,18 +14,18 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body>\n  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="texture-wash" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Kenneth Zakee home"><span>KENNETH</span><b>Zakee</b></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav" aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="main-navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
       <a href="#shop">Shop</a><a href="#about">About</a><a href="#studio">Studio</a><a href="#specialties">Specialties</a><a href="#contact">Contact</a>
       <a class="nav-shop" href="#shop">Explore the work <span>↗</span></a>
     </nav>
   </header>
 
-  <main id="home">
+  <main id="main-content">
     <section class="hero section-wrap">
       <p class="eyebrow reveal">Mixed media <i>·</i> Textile <i>·</i> Performance</p>
       <h1 class="hero-title"><span class="line reveal">Everything</span><span class="line reveal delay-1">is a <em>canvas.</em></span></h1>
@@ -45,41 +45,48 @@
 
     <section class="marquee-band" aria-label="A moving selection of artwork"><div class="marquee-track" id="artwork-marquee"></div></section>
 
-    <section class="textile-story" id="textile-story" aria-label="A textile story">
-      <div class="textile-sticky">
-        <div class="textile-backdrop" aria-hidden="true">
-          <div class="cloth-ribbon ribbon-one"></div>
-          <div class="cloth-ribbon ribbon-two"></div>
-          <div class="cloth-ribbon ribbon-three"></div>
-          <div class="cloth-thread thread-one"></div>
-          <div class="cloth-thread thread-two"></div>
-        </div>
-        <div class="textile-copy">
-          <p class="eyebrow eyebrow-gold">A different kind of canvas</p>
-          <h2>Nothing is<br><em>ever just</em> material.</h2>
-          <p>Fabric, memory, color, and discarded things find a new life when they are brought together by hand.</p>
-          <a class="button button-primary" href="#shop">Explore the work <span>↗</span></a>
-        </div>
-        <div class="textile-fragments" aria-hidden="true">
-          <img class="fragment fragment-a" src="assets/artwork/AnkhTextileMixed%20MediaArtPiece.jpeg" alt="">
-          <img class="fragment fragment-b" src="assets/artwork/MotherEarthArtPiece.jpeg" alt="">
-          <img class="fragment fragment-c" src="assets/artwork/dancingGreenLadyTextileArt.jpeg" alt="">
-        </div>
-        <span class="textile-caption">THREAD / MEMORY / REIMAGINED</span>
+    <section class="material-story section-wrap" id="material-story" aria-labelledby="material-title">
+      <div class="material-copy reveal">
+        <p class="eyebrow eyebrow-gold">Materials with a past. Art with a future.</p>
+        <h2 id="material-title">Nothing is<br><em>ever just</em><br>material.</h2>
+        <p>Every material carries a story. Through textile, mixed media, and repurposed objects, Kenneth gives those stories room to live on.</p>
+        <a class="button button-primary" href="#about">Read the artist statement <span>↗</span></a>
       </div>
+      <figure class="material-photo reveal">
+        <img src="assets/artwork/AnkhTextileMixed%20MediaArtPiece.jpeg"
+             alt="An original Ankh-inspired textile mixed media artwork by Kenneth Zakee"
+             loading="lazy">
+        <figcaption>Culture / Memory / Material</figcaption>
+      </figure>
     </section>
 
     <section class="statement-section" id="about">
       <div class="statement-texture" aria-hidden="true"></div>
       <div class="statement-inner section-wrap">
         <p class="eyebrow eyebrow-gold reveal">Artist statement</p>
-        <blockquote class="reveal">“I consider everything a canvas. African symbols state clearly the cultural pride of my work.”</blockquote>
-        <p class="statement-support reveal">Inspired by African and African American culture, Kenneth works across clothing, greeting cards, wall hangings, and gourds from West Africa. His practice brings materials, memory, and cultural expression into conversation.</p>
-        <div class="values-grid">
-          <article class="value-card reveal"><span>♡</span><h3>Uplift</h3><p>Art that celebrates and encourages.</p></article>
-          <article class="value-card reveal"><span>☼</span><h3>Preserve</h3><p>Keeping cultural memory alive.</p></article>
-          <article class="value-card reveal"><span>⟲</span><h3>Honor the earth</h3><p>Giving discarded materials a new story.</p></article>
+        <blockquote class="reveal">
+          “Every object holds potential, and by giving new life to discarded items I acknowledge the resilience and creativity that define our communities. My art reflects a desire to uplift, to preserve cultural memory, and to stay connected to the natural world that sustains us. For me, everything is a canvas and every material carries a story worth telling.”
+        </blockquote>        
+         <div class="values-grid">
+          <article class="value-card reveal">
+            <span class="value-icon" aria-hidden="true">♡</span>
+            <h3>Uplift</h3>
+            <p>Art that celebrates and encourages.</p>
+          </article>
+
+          <article class="value-card reveal">
+            <span class="value-icon" aria-hidden="true">☼</span>
+            <h3>Preserve</h3>
+            <p>Keeping cultural memory alive.</p>
+          </article>
+
+          <article class="value-card reveal">
+            <span class="value-icon" aria-hidden="true">⟲</span>
+            <h3>Honor the earth</h3>
+            <p>Giving discarded materials a new story.</p>
+          </article>
         </div>
+      </div>
       </div>
     </section>
 
@@ -118,7 +125,7 @@
     </section>
 
     <section class="studio-section section-wrap">
-      <div class="section-heading reveal"><div><p class="eyebrow">From the studio</p><h2>@kenneth<span>zakee</span></h2></div><div class="social-links"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook ↗</a></div></div>
+      <div class="section-heading reveal"><div><p class="eyebrow">From the studio</p><h2>@kenneth<span>zakee</span></h2></div><div class="social-links"><a href="https://www.instagram.com/kennethzakee/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/kenneth.zakee/" target="_blank" rel="noopener">Facebook ↗</a></div></div>
       <div class="social-grid" id="social-grid"></div>
       <p class="social-note">Follow along for works in progress, new pieces, and moments from the studio.</p>
     </section>
@@ -129,7 +136,7 @@
   </main>
 
   <footer class="site-footer" id="contact">
-    <div class="footer-main section-wrap"><div><a class="brand brand-footer" href="#home"><span>KENNETH</span><b>Zakee</b></a><p>Mixed media &amp; textile artist.<br>Visual &amp; performing artist.</p></div><div class="footer-nav"><a href="#shop">Shop</a><a href="#about">About</a><a href="#specialties">Specialties</a><a href="#studio">Visit the studio</a><a href="mailto:hello@example.com">Email</a><a href="tel:6789275844">678-927-5844</a></div><div class="footer-social"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">f</a></div></div>
+    <div class="footer-main section-wrap"><div><a class="brand brand-footer" href="#home"><span>KENNETH</span><b>Zakee</b></a><p>Mixed media &amp; textile artist.<br>Visual &amp; performing artist.</p></div><div class="footer-nav"><a href="#shop">Shop</a><a href="#about">About</a><a href="#specialties">Specialties</a><a href="#studio">Visit the studio</a><a href="mailto:hello@example.com">Email</a><a href="tel:6789275844">678-927-5844</a></div><div class="footer-social"><a href="https://www.instagram.com/kennethzakee/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.facebook.com/kenneth.zakee/" target="_blank" rel="noopener" aria-label="Facebook">f</a></div></div>
     <div class="footer-bottom section-wrap"><span>© <span id="year"></span> Kenneth Zakee. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
   </footer>
   <script src="config.js"></script>
