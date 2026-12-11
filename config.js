@@ -8,8 +8,8 @@ window.SITE_CONFIG = {
   phoneDisplay: "678-927-5844",
   phoneLink: "+16789275844",
   email: "hello@example.com", // Replace with the artist's real domain email.
-  instagram: "https://www.instagram.com/", // Replace with the artist's profile URL.
-  facebook: "https://www.facebook.com/",   // Replace with the artist's page URL.
+  instagram: "https://www.instagram.com/kennethzakee/", // Replace with the artist's profile URL.
+  facebook: "https://www.facebook.com/kenneth.zakee/",   // Replace with the artist's page URL.
     products: [
     {
       title: "Ankh Textile Mixed Media",
