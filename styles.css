@@ -716,3 +716,21 @@ button,
   fill: currentColor;
   stroke: none;
 }
+
+.footer-social a svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer-social .social-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
