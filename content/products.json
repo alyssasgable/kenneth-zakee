@@ -12,5 +12,12 @@
     "price": 300,
     "description": "",
     "payment_link": ""
+  },
+  {
+    "name": "Mother Earth Gourd",
+    "photo": "/assets/products/MotherEarthArtPiece.jpeg",
+    "price": 300,
+    "description": "",
+    "payment_link": ""
   }
 ]
