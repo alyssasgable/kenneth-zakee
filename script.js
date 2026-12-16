@@ -1,9 +1,6 @@
 
 (() => {
-  // ==========================================
   // NAVIGATION
-  // ==========================================
-
   const button = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
 
@@ -16,19 +13,17 @@
 
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
-
       button.setAttribute('aria-expanded', String(open));
       button.setAttribute(
         'aria-label',
         open ? 'Close navigation' : 'Open navigation'
       );
-
       nav.classList.toggle('open', open);
     });
 
-    nav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', close);
-    });
+    nav.querySelectorAll('a').forEach(link =>
+      link.addEventListener('click', close)
+    );
 
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') close();
@@ -39,20 +34,11 @@
     });
   }
 
-  // ==========================================
   // FOOTER YEAR
-  // ==========================================
-
   const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
-
-  // ==========================================
   // SETTINGS
-  // ==========================================
-
   const DEFAULT_PAYMENT_LINK =
     'https://buy.stripe.com/test_9B6bJ10cl0Ed8Fxdkq1Jm00';
 
@@ -67,12 +53,10 @@
 
   const safePaymentLink = value => {
     const candidate = String(value || '').trim();
-
     if (!candidate) return DEFAULT_PAYMENT_LINK;
 
     try {
       const url = new URL(candidate, window.location.href);
-
       return ['https:', 'http:'].includes(url.protocol)
         ? url.href
         : DEFAULT_PAYMENT_LINK;
@@ -85,7 +69,6 @@
     if (value === '' || value == null) return '';
 
     const amount = Number(value);
-
     return Number.isFinite(amount) && amount >= 0
       ? new Intl.NumberFormat('en-US', {
           style: 'currency',
@@ -101,25 +84,16 @@
   const getProductName = product =>
     product.name || product.title || 'Available work';
 
-  // ==========================================
-  // ARTWORK MARQUEE
-  // ==========================================
-
-  const marquee = document.getElementById('artwork-marquee');
-
-  const fallbackMarqueeImages =
-    window.SITE_CONFIG?.marqueeImages || [];
-
-  
+  // MARQUEE: CMS PRODUCT PHOTOS ONLY
   const initializeMarquee = products => {
     const marquee = document.getElementById('artwork-marquee');
     if (!marquee) return;
 
     const images = (products || [])
-      .filter(product => product && (product.photo || product.image))
+      .filter(product => product && getProductImage(product))
       .map(product => ({
-        image: product.photo || product.image,
-        alt: `${product.name || 'Artwork'} by Kenneth Zakee`
+        image: getProductImage(product),
+        alt: `${getProductName(product)} by Kenneth Zakee`
       }));
 
     if (!images.length) {
@@ -128,7 +102,6 @@
       return;
     }
 
-    // Duplicate photos for continuous scrolling.
     const trackImages = [...images, ...images];
 
     marquee.innerHTML = trackImages.map((item, index) => `
@@ -137,44 +110,21 @@
           src="${escapeHTML(item.image)}"
           alt="${escapeHTML(item.alt)}"
           loading="${index < images.length ? 'eager' : 'lazy'}"
-        >
-      </figure>
-    `).join('');
-  };
-
-
-    // Duplicate the image sequence for seamless movement.
-    const trackImages = [...images, ...images];
-
-    marquee.innerHTML = trackImages.map((item, index) => `
-      <figure class="marquee-item">
-        <img
-          src="${escapeHTML(item.image)}"
-          alt="${escapeHTML(item.alt || 'Artwork by Kenneth Zakee')}"
-          loading="${index < images.length ? 'eager' : 'lazy'}"
+          onerror="console.error('Marquee image failed:', this.src)"
         >
       </figure>
     `).join('');
 
-    marquee.style.animation = 'none';
-
-    // Restart animation after populating the track.
-    void marquee.offsetWidth;
-
-    marquee.style.animation = '';
+    console.log(`Marquee loaded ${images.length} CMS product photos.`);
   };
 
-  // ==========================================
   // PRODUCT GRID
-  // ==========================================
-
-  const grid = document.getElementById('product-grid');
-
   const renderProducts = products => {
+    const grid = document.getElementById('product-grid');
     if (!grid) return;
 
-    const validProducts = products.filter(product =>
-      product && getProductImage(product) && getProductName(product)
+    const validProducts = (products || []).filter(product =>
+      product && getProductImage(product)
     );
 
     if (!validProducts.length) {
@@ -191,13 +141,10 @@
       const photo = getProductImage(product);
       const price = money(product.price);
       const description = String(product.description || '').trim();
-      const paymentLink = safePaymentLink(
-        product.payment_link || product.squareUrl || product.square_url
-      );
+      const paymentLink = safePaymentLink(product.payment_link);
 
       return `
         <article class="product-card">
-
           <div class="product-image">
             <img
               src="${escapeHTML(photo)}"
@@ -213,17 +160,11 @@
 
           <div class="product-title-row">
             <h3>${escapeHTML(name)}</h3>
-
-            ${price
-              ? `<strong>${escapeHTML(price)}</strong>`
-              : ''
-            }
+            ${price ? `<strong>${escapeHTML(price)}</strong>` : ''}
           </div>
 
           ${description
-            ? `<p class="product-description">
-                ${escapeHTML(description)}
-              </p>`
+            ? `<p class="product-description">${escapeHTML(description)}</p>`
             : ''
           }
 
@@ -235,26 +176,17 @@
           >
             Purchase ↗
           </a>
-
         </article>
       `;
     }).join('');
   };
 
-  // ==========================================
-  // LOAD PRODUCT DATA
-  // ==========================================
-
-  fetch('content/products.json', {
-    cache: 'no-cache'
-  })
+  // LOAD CMS PRODUCTS
+  fetch('content/products.json', { cache: 'no-store' })
     .then(response => {
       if (!response.ok) {
-        throw new Error(
-          `Product data unavailable (${response.status})`
-        );
+        throw new Error(`Product data unavailable (${response.status})`);
       }
-
       return response.json();
     })
     .then(data => {
@@ -266,11 +198,9 @@
       initializeMarquee(products);
     })
     .catch(error => {
-      console.error('Could not load products:', error);
+      console.error('Could not load CMS products:', error);
 
-      // Preserve existing artwork if product data is unavailable.
       renderProducts([]);
       initializeMarquee([]);
     });
-
 })();
