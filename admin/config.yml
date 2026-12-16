@@ -1,0 +1,58 @@
+backend:
+  name: github
+  repo: alyssasgable/kenneth-zakee
+  branch: main
+  # auth_type: additions
+  # base_url: https://YOUR-SVELTIA-WORKER.workers.dev
+  
+
+media_folder: assets/products
+public_folder: /assets/products
+
+site_url: https://alyssasgable.github.io/kenneth-zakee
+logo_url: /assets/brand/logo-options-reference.webp
+
+
+collections:
+  - name: products
+    label: Products
+    files:
+      - name: catalog
+        label: Product Catalog
+        file: content/products.json
+        fields:
+          - name: products
+            label: Products
+            label_singular: Product
+            widget: list
+            root: true
+            summary: '{{fields.name}}'
+            fields:
+              - name: name
+                label: Product Name
+                widget: string
+                required: true
+
+              - name: photo
+                label: Product Photo
+                widget: image
+                required: true
+                choose_url: false
+
+              - name: price
+                label: Price (USD)
+                widget: number
+                value_type: float
+                min: 0
+                required: false
+
+              - name: description
+                label: Description
+                widget: text
+                required: false
+
+              - name: payment_link
+                label: Payment Link
+                widget: string
+                required: false
+                hint: Leave blank to use the default Stripe payment link.

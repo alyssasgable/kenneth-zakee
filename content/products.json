@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Textile Custom Postcards",
+    "photo": "/assets/products/textilePostCardsPt2.jpeg",
+    "price": 6,
+    "description": "",
+    "payment_link": ""
+  },
+  {
+    "name": "Textile Ankh Art Piece",
+    "photo": "/assets/products/AnkhTextileMixed MediaArtPiece.jpeg",
+    "price": 300,
+    "description": "",
+    "payment_link": ""
+  }
+]

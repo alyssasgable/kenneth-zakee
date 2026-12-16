@@ -594,7 +594,7 @@ button,
   }
 }
 
-/* LARGE CONTINUOUS ARTWORK MARQUEE */
+/* CONTINUOUS ARTWORK MARQUEE */
 
 .marquee-band {
   width: 100%;
@@ -604,13 +604,18 @@ button,
 
 .marquee-track {
   display: flex;
+  width: max-content;
+  gap: 0;
+  will-change: transform;
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: clamp(1rem, 2vw, 2rem);
-  width: max-content;
-  min-height: 520px;
-
-  animation: marquee-scroll 45s linear infinite;
-  will-change: transform;
+  padding-right: clamp(1rem, 2vw, 2rem);
 }
 
 .marquee-item {
@@ -647,16 +652,18 @@ button,
   }
 }
 
-/* Mobile */
 @media (max-width: 600px) {
   .marquee-band {
     padding: 2.5rem 0;
   }
 
   .marquee-track {
-    min-height: 390px;
-    gap: 1rem;
     animation-duration: 35s;
+  }
+
+  .marquee-group {
+    gap: 1rem;
+    padding-right: 1rem;
   }
 
   .marquee-item {
@@ -665,12 +672,12 @@ button,
   }
 }
 
-/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
   }
 }
+
 
 /* FOOTER SOCIAL ICONS */
 .footer-social {
@@ -768,3 +775,11 @@ button,
   /* Recolors the white SVG artwork to a warm dark brown. */
   filter: brightness(0) saturate(100%) invert(18%) sepia(13%) saturate(1050%) hue-rotate(337deg) brightness(91%) contrast(88%);
 }
+
+/* Product catalog fallback */
+.shop-empty{grid-column:1/-1;color:var(--muted);font-size:14px;padding:24px 0}
+
+/* Simple CMS product cards: photo, optional price, purchase link */
+.product-title-row-simple { align-items: center; margin-top: 14px; }
+.product-title-row-simple h3 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.product-title-row-simple strong { font-size: 14px; }
