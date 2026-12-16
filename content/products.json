@@ -15,9 +15,9 @@
   },
   {
     "name": "Mother Earth Gourd",
-    "photo": "/assets/products/MotherEarthArtPiece.jpeg",
+    "photo": "assets/products/MotherEarthArtPiece.jpeg",
     "price": 300,
-    "description": "",
+    "description": "A handcrafted piece of art inspired by the earth. Gourd imported from Ghana.",
     "payment_link": ""
   }
 ]
