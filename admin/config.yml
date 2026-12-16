@@ -3,7 +3,8 @@ backend:
   repo: alyssasgable/kenneth-zakee
   branch: main
   # auth_type: additions
-  base_url: https://sveltia-cms-auth.kennethzakee.workers.dev
+  base_url: https://sveltia-cms-additions.kennethzakee.workers.dev
+
 
   
 
