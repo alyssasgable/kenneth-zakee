@@ -26,5 +26,26 @@
     "price": 300,
     "description": "",
     "payment_link": ""
+  },
+  {
+    "name": "Textile Art Piece",
+    "photo": "/assets/products/IMG_9038.jpeg",
+    "price": 400,
+    "description": "",
+    "payment_link": ""
+  },
+  {
+    "name": "Handcrafted notebooks",
+    "photo": "/assets/products/IMG_9041.jpeg",
+    "price": 10,
+    "description": "",
+    "payment_link": ""
+  },
+  {
+    "name": "Handcrafted African Gourd",
+    "photo": "/assets/products/IMG_9040.jpeg",
+    "price": 300,
+    "description": "",
+    "payment_link": ""
   }
 ]
