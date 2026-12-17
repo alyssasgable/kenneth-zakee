@@ -8,8 +8,8 @@ backend:
 
   
 
-media_folder: /assets/products
-public_folder: /assets/products
+media_folder: assets/products
+public_folder: assets/products
 
 site_url: https://alyssasgable.github.io/kenneth-zakee
 logo_url: ../assets/brand/KennethZakeeLogo.webp
