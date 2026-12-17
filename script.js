@@ -77,9 +77,16 @@
         }).format(amount)
       : '';
   };
+  const getProductImage = product => {
+  const image = product.photo || product.image || '';
 
-  const getProductImage = product =>
-    product.photo || product.image || '';
+  if (!image) return '';
+
+  // Make GitHub Pages paths relative to the repository.
+  return image.startsWith('/assets/')
+    ? image.slice(1)
+    : image;
+};
 
   const getProductName = product =>
     product.name || product.title || 'Available work';
