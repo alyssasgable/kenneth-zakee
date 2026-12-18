@@ -2278,6 +2278,7 @@ button,
   display: grid;
   place-items: center;
   width: 100%;
+  height: calc(100dvh - 190px);
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -2285,8 +2286,10 @@ button,
 }
 .product-lightbox-image {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
+  width: auto;
+  height: auto;
+  max-width: 60%;
+  max-height: 60%;
   object-fit: contain;
   transform-origin: center;
   transition: transform 0.08s linear;
