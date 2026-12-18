@@ -2,6 +2,7 @@
   {
     "name": "Textile Custom Postcards",
     "photo": "assets/products/textilePostCardsPt2.jpeg",
+    "photos": [],
     "price": 6,
     "description": "",
     "payment_link": ""
@@ -9,6 +10,7 @@
   {
     "name": "Textile Ankh Art Piece",
     "photo": "assets/products/AnkhTextileMixed MediaArtPiece.jpeg",
+    "photos": [],
     "price": 300,
     "description": "",
     "payment_link": ""
@@ -16,6 +18,7 @@
   {
     "name": "Mother Earth Gourd",
     "photo": "assets/products/MotherEarthArtPiece.jpeg",
+    "photos": [],
     "price": 300,
     "description": "A handcrafted piece of art inspired by the earth. Gourd imported from Ghana.",
     "payment_link": ""
@@ -23,13 +26,19 @@
   {
     "name": "Hand Crafted West African Gourd",
     "photo": "/assets/products/IMG_9039.jpeg",
+    "photos": [
+      {
+        "photo": "/assets/products/IMG_9040.jpeg"
+      }
+    ],
     "price": 300,
-    "description": "",
+    "description": "Gourds imported from Ghana, handcrafted in Atlanta",
     "payment_link": ""
   },
   {
     "name": "Textile Art Piece",
     "photo": "/assets/products/IMG_9038.jpeg",
+    "photos": [],
     "price": 400,
     "description": "",
     "payment_link": ""
@@ -37,14 +46,8 @@
   {
     "name": "Handcrafted notebooks",
     "photo": "/assets/products/IMG_9041.jpeg",
+    "photos": [],
     "price": 10,
-    "description": "",
-    "payment_link": ""
-  },
-  {
-    "name": "Handcrafted African Gourd",
-    "photo": "/assets/products/IMG_9040.jpeg",
-    "price": 300,
     "description": "",
     "payment_link": ""
   }
