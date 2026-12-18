@@ -9,7 +9,7 @@ A no-build HTML/CSS/JavaScript website. It runs locally by opening `index.html` 
 - `script.js` — product rendering, marquee, scroll reveals, mobile navigation
 - `config.js` — artist contact details, social URLs, products, Square links, and image paths
 - `assets/artwork/` — temporary SVG artwork placeholders
-- `assets/textileTexture.jpeg` — original geometric textile-inspired repeat pattern used in the animated story and studio feature
+- `assets/textileTexture.png` — original geometric textile-inspired repeat pattern used in the animated story and studio feature
 - `assets/brand/logo-options-reference.webp` — supplied logo-options image for reference; it is not used as the site logo because it contains six options in one image
 
 ## First setup
