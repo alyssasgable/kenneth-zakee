@@ -178,25 +178,57 @@
       <button class="product-lightbox-close" type="button" aria-label="Close gallery">×</button>
       <button class="product-lightbox-previous" type="button" aria-label="Previous photo">‹</button>
       <figure class="product-lightbox-figure">
-        <img class="product-lightbox-image" alt="">
+        <div class="product-lightbox-stage">
+          <img class="product-lightbox-image" alt="">
+        </div>
         <figcaption class="product-lightbox-caption" id="product-lightbox-caption"></figcaption>
       </figure>
       <button class="product-lightbox-next" type="button" aria-label="Next photo">›</button>
-      <button class="product-lightbox-zoom" type="button" aria-pressed="false">Zoom</button>
       <span class="product-lightbox-count" id="product-lightbox-count" aria-live="polite"></span>
+      <span class="product-lightbox-hint">Pinch to zoom · swipe to browse</span>
     `;
     document.body.append(viewer);
 
     const image = viewer.querySelector('.product-lightbox-image');
+    const stage = viewer.querySelector('.product-lightbox-stage');
     const caption = viewer.querySelector('.product-lightbox-caption');
     const count = viewer.querySelector('.product-lightbox-count');
     const previous = viewer.querySelector('.product-lightbox-previous');
     const next = viewer.querySelector('.product-lightbox-next');
-    const zoom = viewer.querySelector('.product-lightbox-zoom');
     let currentProduct = 0;
     let currentPhoto = 0;
-    let touchStartX = 0;
+    const pointers = new Map();
+    let gestureStart;
+    let pinchStartDistance = 0;
+    let pinchStartScale = 1;
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let hasPinched = false;
     let opener;
+
+    const applyImageTransform = () => {
+      const maxPanX = Math.max(0, image.clientWidth * (scale - 1) / 2);
+      const maxPanY = Math.max(0, image.clientHeight * (scale - 1) / 2);
+      panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+      panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+      image.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${scale})`;
+    };
+
+    const resetImageTransform = () => {
+      scale = 1;
+      panX = 0;
+      panY = 0;
+      gestureStart = null;
+      applyImageTransform();
+    };
+
+    const stepPhoto = direction => {
+      const images = getProductImages(lightboxProducts[currentProduct]);
+      if (images.length < 2) return;
+      currentPhoto = (currentPhoto + direction + images.length) % images.length;
+      showPhoto();
+    };
 
     const showPhoto = () => {
       const product = lightboxProducts[currentProduct];
@@ -209,9 +241,7 @@
       count.textContent = `${currentPhoto + 1} / ${images.length}`;
       previous.hidden = images.length < 2;
       next.hidden = images.length < 2;
-      image.classList.remove('is-zoomed');
-      zoom.setAttribute('aria-pressed', 'false');
-      zoom.textContent = 'Zoom';
+      resetImageTransform();
     };
 
     const close = () => viewer.close();
@@ -235,24 +265,13 @@
 
     viewer.querySelector('.product-lightbox-close').addEventListener('click', close);
     viewer.addEventListener('close', () => {
+      pointers.clear();
+      resetImageTransform();
       opener?.focus();
       opener = null;
     });
-    previous.addEventListener('click', () => {
-      const images = getProductImages(lightboxProducts[currentProduct]);
-      currentPhoto = (currentPhoto + images.length - 1) % images.length;
-      showPhoto();
-    });
-    next.addEventListener('click', () => {
-      const images = getProductImages(lightboxProducts[currentProduct]);
-      currentPhoto = (currentPhoto + 1) % images.length;
-      showPhoto();
-    });
-    zoom.addEventListener('click', () => {
-      const isZoomed = image.classList.toggle('is-zoomed');
-      zoom.setAttribute('aria-pressed', String(isZoomed));
-      zoom.textContent = isZoomed ? 'Unzoom' : 'Zoom';
-    });
+    previous.addEventListener('click', () => stepPhoto(-1));
+    next.addEventListener('click', () => stepPhoto(1));
 
     viewer.addEventListener('click', event => {
       if (event.target === viewer) close();
@@ -262,22 +281,79 @@
         event.preventDefault();
         const images = getProductImages(lightboxProducts[currentProduct]);
         if (images.length < 2) return;
-        currentPhoto = (currentPhoto + (event.key === 'ArrowRight' ? 1 : images.length - 1)) % images.length;
-        showPhoto();
+        stepPhoto(event.key === 'ArrowRight' ? 1 : -1);
       }
     });
-    viewer.addEventListener('touchstart', event => {
-      touchStartX = event.changedTouches[0].screenX;
-    }, { passive: true });
-    viewer.addEventListener('touchend', event => {
-      const difference = touchStartX - event.changedTouches[0].screenX;
-      if (Math.abs(difference) < 50) return;
 
-      const images = getProductImages(lightboxProducts[currentProduct]);
-      if (images.length < 2) return;
-      currentPhoto = (currentPhoto + (difference > 0 ? 1 : images.length - 1)) % images.length;
-      showPhoto();
-    }, { passive: true });
+    const pointerDistance = () => {
+      const [first, second] = [...pointers.values()];
+      return Math.hypot(second.x - first.x, second.y - first.y);
+    };
+
+    stage.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse') return;
+      event.preventDefault();
+      stage.setPointerCapture(event.pointerId);
+      if (pointers.size === 0) hasPinched = false;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+      if (pointers.size === 1) {
+        gestureStart = {
+          x: event.clientX,
+          y: event.clientY,
+          scale,
+          panX,
+          panY
+        };
+      } else if (pointers.size === 2) {
+        hasPinched = true;
+        gestureStart = null;
+        pinchStartDistance = pointerDistance();
+        pinchStartScale = scale;
+      }
+    });
+
+    stage.addEventListener('pointermove', event => {
+      if (!pointers.has(event.pointerId)) return;
+      event.preventDefault();
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+      if (pointers.size >= 2 && pinchStartDistance > 0) {
+        scale = Math.max(1, Math.min(4, pinchStartScale * pointerDistance() / pinchStartDistance));
+      } else if (pointers.size === 1 && scale > 1 && gestureStart) {
+        panX = gestureStart.panX + event.clientX - gestureStart.x;
+        panY = gestureStart.panY + event.clientY - gestureStart.y;
+      }
+
+      applyImageTransform();
+    });
+
+    const finishPointer = (event, allowSwipe) => {
+      if (!pointers.has(event.pointerId)) return;
+      const start = gestureStart;
+      const difference = start ? event.clientX - start.x : 0;
+      pointers.delete(event.pointerId);
+
+      if (pointers.size === 1) {
+        const remaining = [...pointers.values()][0];
+        gestureStart = {
+          x: remaining.x,
+          y: remaining.y,
+          scale,
+          panX,
+          panY
+        };
+      } else {
+        gestureStart = null;
+        if (allowSwipe && !hasPinched && start && scale === 1 && Math.abs(difference) > 50) {
+          stepPhoto(difference < 0 ? 1 : -1);
+        }
+        hasPinched = false;
+      }
+    };
+
+    stage.addEventListener('pointerup', event => finishPointer(event, true));
+    stage.addEventListener('pointercancel', event => finishPointer(event, false));
   };
 
   // PRODUCT GRID

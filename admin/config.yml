@@ -41,6 +41,19 @@ collections:
                 required: true
                 choose_url: false
 
+              - name: photos
+                label: Additional Photos
+                label_singular: Additional Photo
+                widget: list
+                required: false
+                summary: '{{fields.photo}}'
+                fields:
+                  - name: photo
+                    label: Photo
+                    widget: image
+                    required: true
+                    choose_url: false
+
               - name: price
                 label: Price (USD)
                 widget: number

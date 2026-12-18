@@ -4,11 +4,12 @@ This update keeps the existing static storefront and adds a minimal Sveltia CMS 
 
 ## Product fields
 
-- **Product Photo** — required; upload an image.
+- **Product Photo** — required; upload the primary image.
+- **Additional Photos** — optional; add as many gallery images as you need. Click a product photo on the storefront to browse its gallery; on touchscreens, pinch to zoom.
 - **Price** — optional; shown only when entered.
 - **Payment Link** — optional; if blank, the storefront uses the default Stripe link configured in `script.js`.
 
-The public shop displays each product photo, optional price, and a Purchase link. It does not require a product title, description, category, inventory field, database, or custom application backend.
+The public shop displays each product's primary photo, optional price, and a Purchase link. Additional photos appear in a navigable lightbox gallery. The site does not require a product title, description, category, inventory field, database, or custom application backend.
 
 ## Install
 

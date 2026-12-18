@@ -2249,42 +2249,52 @@ button,
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 64px 76px 72px;
+  padding: 64px 76px 82px;
   border: 0;
   box-sizing: border-box;
   color: #fff;
-  background: rgba(18, 17, 15, 0.97);
+  background: rgba(18, 17, 15, 0.94);
+  backdrop-filter: blur(18px);
 }
 .product-lightbox[open] {
   display: grid;
   place-items: center;
 }
 .product-lightbox::backdrop {
-  background: rgba(18, 17, 15, 0.88);
+  background: rgba(18, 17, 15, 0.78);
 }
 .product-lightbox-figure {
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   justify-items: center;
-  gap: 12px;
-  max-width: 100%;
-  max-height: 100%;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   margin: 0;
+}
+.product-lightbox-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
 }
 .product-lightbox-image {
   display: block;
   max-width: 100%;
-  max-height: calc(100dvh - 156px);
+  max-height: 100%;
   object-fit: contain;
-  transform: scale(1);
-  transition: transform 0.2s ease;
-  cursor: zoom-in;
-}
-.product-lightbox-image.is-zoomed {
-  transform: scale(1.7);
-  cursor: zoom-out;
+  transform-origin: center;
+  transition: transform 0.08s linear;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 .product-lightbox-caption {
-  font: 12px/1.5 var(--mono);
+  font: 13px/1.5 var(--mono);
   text-align: center;
 }
 .product-lightbox button {
@@ -2322,24 +2332,30 @@ button,
   font-size: 32px !important;
   transform: translateY(-50%);
 }
-.product-lightbox-zoom {
-  right: 16px;
-  bottom: 16px;
-}
 .product-lightbox-count {
   position: absolute;
-  bottom: 28px;
+  bottom: 32px;
   left: 50%;
   transform: translateX(-50%);
   font: 11px var(--mono);
 }
+.product-lightbox-hint {
+  position: absolute;
+  right: 24px;
+  bottom: 32px;
+  color: rgba(255, 255, 255, 0.68);
+  font: 10px var(--mono);
+}
 
 @media (max-width: 600px) {
   .product-lightbox {
-    padding: 64px 56px 72px;
+    padding: 64px 48px 86px;
   }
-  .product-lightbox-image {
-    max-height: calc(100dvh - 156px);
+  .product-lightbox-hint {
+    right: 0;
+    bottom: 12px;
+    left: 0;
+    text-align: center;
   }
   .product-lightbox-previous {
     left: 6px;
