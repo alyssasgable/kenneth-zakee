@@ -77,16 +77,31 @@
         }).format(amount)
       : '';
   };
-  const getProductImage = product => {
-  const image = product.photo || product.image || '';
+  const normalizeProductImage = image => {
+    const path = typeof image === 'string'
+      ? image
+      : image && typeof image === 'object'
+        ? image.photo || image.image || image.url || ''
+        : '';
 
-  if (!image) return '';
+    if (!path) return '';
 
-  // Make GitHub Pages paths relative to the repository.
-  return image.startsWith('/assets/')
-    ? image.slice(1)
-    : image;
-};
+    // Make GitHub Pages paths relative to the repository.
+    return path.startsWith('/assets/')
+      ? path.slice(1)
+      : path;
+  };
+
+  const getProductImages = product => [
+    product.photo,
+    product.image,
+    ...(Array.isArray(product.photos) ? product.photos : []),
+    ...(Array.isArray(product.images) ? product.images : [])
+  ]
+    .map(normalizeProductImage)
+    .filter((image, index, images) => image && images.indexOf(image) === index);
+
+  const getProductImage = product => getProductImages(product)[0] || '';
 
   const getProductName = product =>
     product.name || product.title || 'Available work';
@@ -125,14 +140,118 @@
     console.log(`Marquee loaded ${images.length} CMS product photos.`);
   };
 
+  let lightboxProducts = [];
+
+  const setupProductLightbox = grid => {
+    const viewer = document.createElement('dialog');
+    viewer.className = 'product-lightbox';
+    viewer.setAttribute('aria-label', 'Product photo viewer');
+    viewer.innerHTML = `
+      <button class="product-lightbox-close" type="button" aria-label="Close gallery">×</button>
+      <button class="product-lightbox-previous" type="button" aria-label="Previous photo">‹</button>
+      <figure class="product-lightbox-figure">
+        <img class="product-lightbox-image" alt="">
+        <figcaption class="product-lightbox-caption"></figcaption>
+      </figure>
+      <button class="product-lightbox-next" type="button" aria-label="Next photo">›</button>
+      <button class="product-lightbox-zoom" type="button" aria-pressed="false">Zoom</button>
+      <span class="product-lightbox-count" aria-live="polite"></span>
+    `;
+    document.body.append(viewer);
+
+    const image = viewer.querySelector('.product-lightbox-image');
+    const caption = viewer.querySelector('.product-lightbox-caption');
+    const count = viewer.querySelector('.product-lightbox-count');
+    const previous = viewer.querySelector('.product-lightbox-previous');
+    const next = viewer.querySelector('.product-lightbox-next');
+    const zoom = viewer.querySelector('.product-lightbox-zoom');
+    let currentProduct = 0;
+    let currentPhoto = 0;
+    let touchStartX = 0;
+
+    const showPhoto = () => {
+      const product = lightboxProducts[currentProduct];
+      const images = getProductImages(product);
+      const name = getProductName(product);
+
+      image.src = images[currentPhoto];
+      image.alt = name;
+      caption.textContent = name;
+      count.textContent = `${currentPhoto + 1} / ${images.length}`;
+      previous.hidden = images.length < 2;
+      next.hidden = images.length < 2;
+      image.classList.remove('is-zoomed');
+      zoom.setAttribute('aria-pressed', 'false');
+      zoom.textContent = 'Zoom';
+    };
+
+    const close = () => viewer.close();
+
+    grid.addEventListener('click', event => {
+      const trigger = event.target.closest('.gallery-open');
+      if (!trigger || !grid.contains(trigger)) return;
+
+      const productIndex = Number(trigger.dataset.product);
+      if (!Number.isInteger(productIndex) || !lightboxProducts[productIndex]) return;
+
+      currentProduct = productIndex;
+      currentPhoto = 0;
+      showPhoto();
+      viewer.showModal();
+    });
+
+    viewer.querySelector('.product-lightbox-close').addEventListener('click', close);
+    previous.addEventListener('click', () => {
+      const images = getProductImages(lightboxProducts[currentProduct]);
+      currentPhoto = (currentPhoto + images.length - 1) % images.length;
+      showPhoto();
+    });
+    next.addEventListener('click', () => {
+      const images = getProductImages(lightboxProducts[currentProduct]);
+      currentPhoto = (currentPhoto + 1) % images.length;
+      showPhoto();
+    });
+    zoom.addEventListener('click', () => {
+      const isZoomed = image.classList.toggle('is-zoomed');
+      zoom.setAttribute('aria-pressed', String(isZoomed));
+      zoom.textContent = isZoomed ? 'Unzoom' : 'Zoom';
+    });
+
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) close();
+    });
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        const images = getProductImages(lightboxProducts[currentProduct]);
+        if (images.length < 2) return;
+        currentPhoto = (currentPhoto + (event.key === 'ArrowRight' ? 1 : images.length - 1)) % images.length;
+        showPhoto();
+      }
+    });
+    viewer.addEventListener('touchstart', event => {
+      touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+    viewer.addEventListener('touchend', event => {
+      const difference = touchStartX - event.changedTouches[0].screenX;
+      if (Math.abs(difference) < 50) return;
+
+      const images = getProductImages(lightboxProducts[currentProduct]);
+      if (images.length < 2) return;
+      currentPhoto = (currentPhoto + (difference > 0 ? 1 : images.length - 1)) % images.length;
+      showPhoto();
+    }, { passive: true });
+  };
+
   // PRODUCT GRID
   const renderProducts = products => {
     const grid = document.getElementById('product-grid');
     if (!grid) return;
 
     const validProducts = (products || []).filter(product =>
-      product && getProductImage(product)
+      product && getProductImages(product).length
     );
+    lightboxProducts = validProducts;
 
     if (!validProducts.length) {
       grid.innerHTML = `
@@ -146,6 +265,7 @@
     grid.innerHTML = validProducts.map(product => {
       const name = getProductName(product);
       const photo = getProductImage(product);
+      const productIndex = validProducts.indexOf(product);
       const price = money(product.price);
       const description = String(product.description || '').trim();
       const paymentLink = safePaymentLink(product.payment_link);
@@ -153,11 +273,18 @@
       return `
         <article class="product-card">
           <div class="product-image">
-            <img
-              src="${escapeHTML(photo)}"
-              alt="${escapeHTML(name)}"
-              loading="lazy"
+            <button
+              class="gallery-open"
+              type="button"
+              data-product="${productIndex}"
+              aria-label="View ${escapeHTML(name)} photos"
             >
+              <img
+                src="${escapeHTML(photo)}"
+                alt="${escapeHTML(name)}"
+                loading="lazy"
+              >
+            </button>
           </div>
 
           <div class="product-meta">
@@ -187,6 +314,9 @@
       `;
     }).join('');
   };
+
+  const productGrid = document.getElementById('product-grid');
+  if (productGrid) setupProductLightbox(productGrid);
 
   // LOAD CMS PRODUCTS
   fetch('content/products.json', { cache: 'no-store' })
