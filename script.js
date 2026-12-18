@@ -22,11 +22,23 @@
     });
 
     nav.querySelectorAll('a').forEach(link =>
-      link.addEventListener('click', close)
+      link.addEventListener('click', () => {
+        close();
+        const target = link.hash
+          ? document.getElementById(decodeURIComponent(link.hash.slice(1)))
+          : null;
+        if (target) {
+          target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
+        }
+      })
     );
 
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') close();
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        close();
+        button.focus();
+      }
     });
 
     window.addEventListener('resize', () => {
@@ -111,6 +123,21 @@
     const marquee = document.getElementById('artwork-marquee');
     if (!marquee) return;
 
+    let animationToggle = marquee.parentElement.querySelector('.marquee-toggle');
+    if (!animationToggle) {
+      animationToggle = document.createElement('button');
+      animationToggle.className = 'marquee-toggle';
+      animationToggle.type = 'button';
+      animationToggle.textContent = 'Pause animations';
+      animationToggle.setAttribute('aria-pressed', 'false');
+      animationToggle.addEventListener('click', () => {
+        const paused = document.documentElement.classList.toggle('animations-paused');
+        animationToggle.setAttribute('aria-pressed', String(paused));
+        animationToggle.textContent = paused ? 'Resume animations' : 'Pause animations';
+      });
+      marquee.parentElement.insertBefore(animationToggle, marquee);
+    }
+
     const images = (products || [])
       .filter(product => product && getProductImage(product))
       .map(product => ({
@@ -127,7 +154,7 @@
     const trackImages = [...images, ...images];
 
     marquee.innerHTML = trackImages.map((item, index) => `
-      <figure class="marquee-item">
+      <figure class="marquee-item"${index >= images.length ? ' aria-hidden="true"' : ''}>
         <img
           src="${escapeHTML(item.image)}"
           alt="${escapeHTML(item.alt)}"
@@ -146,16 +173,17 @@
     const viewer = document.createElement('dialog');
     viewer.className = 'product-lightbox';
     viewer.setAttribute('aria-label', 'Product photo viewer');
+    viewer.setAttribute('aria-describedby', 'product-lightbox-caption product-lightbox-count');
     viewer.innerHTML = `
       <button class="product-lightbox-close" type="button" aria-label="Close gallery">×</button>
       <button class="product-lightbox-previous" type="button" aria-label="Previous photo">‹</button>
       <figure class="product-lightbox-figure">
         <img class="product-lightbox-image" alt="">
-        <figcaption class="product-lightbox-caption"></figcaption>
+        <figcaption class="product-lightbox-caption" id="product-lightbox-caption"></figcaption>
       </figure>
       <button class="product-lightbox-next" type="button" aria-label="Next photo">›</button>
       <button class="product-lightbox-zoom" type="button" aria-pressed="false">Zoom</button>
-      <span class="product-lightbox-count" aria-live="polite"></span>
+      <span class="product-lightbox-count" id="product-lightbox-count" aria-live="polite"></span>
     `;
     document.body.append(viewer);
 
@@ -168,6 +196,7 @@
     let currentProduct = 0;
     let currentPhoto = 0;
     let touchStartX = 0;
+    let opener;
 
     const showPhoto = () => {
       const product = lightboxProducts[currentProduct];
@@ -188,19 +217,27 @@
     const close = () => viewer.close();
 
     grid.addEventListener('click', event => {
-      const trigger = event.target.closest('.gallery-open');
+      const trigger = event.target instanceof Element
+        ? event.target.closest('.gallery-open')
+        : null;
       if (!trigger || !grid.contains(trigger)) return;
 
       const productIndex = Number(trigger.dataset.product);
       if (!Number.isInteger(productIndex) || !lightboxProducts[productIndex]) return;
 
+      opener = trigger;
       currentProduct = productIndex;
       currentPhoto = 0;
       showPhoto();
       viewer.showModal();
+      viewer.querySelector('.product-lightbox-close').focus();
     });
 
     viewer.querySelector('.product-lightbox-close').addEventListener('click', close);
+    viewer.addEventListener('close', () => {
+      opener?.focus();
+      opener = null;
+    });
     previous.addEventListener('click', () => {
       const images = getProductImages(lightboxProducts[currentProduct]);
       currentPhoto = (currentPhoto + images.length - 1) % images.length;
