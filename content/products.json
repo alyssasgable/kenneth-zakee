@@ -29,6 +29,9 @@
     "photos": [
       {
         "photo": "/assets/products/IMG_9040.jpeg"
+      },
+      {
+        "photo": "/assets/products/WomanGourd.jpeg"
       }
     ],
     "price": 300,
@@ -48,6 +51,14 @@
     "photo": "/assets/products/IMG_9041.jpeg",
     "photos": [],
     "price": 10,
+    "description": "",
+    "payment_link": ""
+  },
+  {
+    "name": "Movement Mixed Media",
+    "photo": "/assets/products/D57A049C-0349-4287-BAD2-D7F9EF455D67.jpeg",
+    "photos": [],
+    "price": null,
     "description": "",
     "payment_link": ""
   }
