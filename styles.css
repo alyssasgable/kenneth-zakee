@@ -841,6 +841,10 @@ blockquote {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto;
   }
+  .feature-side .artwork-frame,
+  .feature-side .studio-video {
+    grid-column: 1 / -1;
+  }
   .feature-side .artwork-frame {
     min-height: 220px;
   }
