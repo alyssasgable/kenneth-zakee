@@ -20,6 +20,18 @@
     "payment_link": ""
   },
   {
+    "name": "Hand Crafted West African Gourds",
+    "photo": "/assets/products/IMG_9040.jpeg",
+    "photos": [
+      {
+        "photo": "/assets/products/WomanGourd.jpeg"
+      }
+    ],
+    "price": 300,
+    "description": "Gourds imported from Ghana, handcrafted in Atlanta",
+    "payment_link": ""
+  },
+  {
     "name": "Mother Earth Gourd",
     "photo": "assets/products/MotherEarthArtPiece.jpeg",
     "photos": [],
@@ -28,18 +40,11 @@
     "payment_link": ""
   },
   {
-    "name": "Hand Crafted West African Gourd",
+    "name": "West African Painted Gourd",
     "photo": "/assets/products/IMG_9039.jpeg",
-    "photos": [
-      {
-        "photo": "/assets/products/IMG_9040.jpeg"
-      },
-      {
-        "photo": "/assets/products/WomanGourd.jpeg"
-      }
-    ],
-    "price": 300,
-    "description": "Gourds imported from Ghana, handcrafted in Atlanta",
+    "photos": [],
+    "price": null,
+    "description": "",
     "payment_link": ""
   },
   {
