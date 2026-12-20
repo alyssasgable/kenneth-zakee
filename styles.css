@@ -1398,9 +1398,16 @@ blockquote {
 }
 .artsxchange-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: clamp(42px, 8vw, 110px);
   align-items: center;
+}
+.artsxchange-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
 }
 .artsxchange-art {
   aspect-ratio: 1/1.05;
@@ -1513,6 +1520,9 @@ blockquote {
   }
   .artsxchange-section {
     padding: 75px 0;
+  }
+  .artsxchange-media .studio-image {
+    aspect-ratio: 3 / 4;
   }
   .artsxchange-art {
     max-height: 480px;
