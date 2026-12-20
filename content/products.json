@@ -1,8 +1,12 @@
 [
   {
     "name": "Textile Custom Postcards",
-    "photo": "assets/products/textilePostCardsPt2.jpeg",
-    "photos": [],
+    "photo": "/assets/products/1000008338.jpeg",
+    "photos": [
+      {
+        "photo": "/assets/products/textilePostCardsPt2.jpeg"
+      }
+    ],
     "price": 6,
     "description": "",
     "payment_link": ""
