@@ -61,5 +61,21 @@
     "price": null,
     "description": "",
     "payment_link": ""
+  },
+  {
+    "name": "Yoga Movement Mixed Media",
+    "photo": "/assets/products/yogaDancers.jpeg",
+    "photos": [],
+    "price": null,
+    "description": "",
+    "payment_link": ""
+  },
+  {
+    "name": "Mother Gaia Dancing Mixed Media Piece",
+    "photo": "/assets/products/1000008310.jpeg",
+    "photos": [],
+    "price": null,
+    "description": "",
+    "payment_link": ""
   }
 ]
