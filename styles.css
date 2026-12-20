@@ -1505,6 +1505,13 @@ blockquote {
   .artsxchange-inner {
     grid-template-columns: 1fr;
   }
+  .bio-portrait {
+    margin-inline: 0;
+  }
+  .bio-portrait img {
+    width: 100%;
+    height: auto;
+  }
   .bio-layout {
     gap: 38px;
   }
