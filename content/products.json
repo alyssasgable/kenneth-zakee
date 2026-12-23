@@ -1,5 +1,13 @@
 [
   {
+    "name": "The Kwanzaa Poem",
+    "photo": "/assets/products/IMG_9385.jpeg",
+    "photos": [],
+    "price": 2.5,
+    "description": "",
+    "payment_link": "https://kennethzakee.bandcamp.com/track/the-kwanzaa-poem"
+  },
+  {
     "name": "Textile Custom Postcards",
     "photo": "/assets/products/1000008338.jpeg",
     "photos": [
@@ -86,13 +94,5 @@
     "price": null,
     "description": "",
     "payment_link": ""
-  },
-  {
-    "name": "The Kwanzaa Poem",
-    "photo": "/assets/products/IMG_9385.jpeg",
-    "photos": [],
-    "price": 2.5,
-    "description": "",
-    "payment_link": "https://kennethzakee.bandcamp.com/track/the-kwanzaa-poem"
   }
 ]
